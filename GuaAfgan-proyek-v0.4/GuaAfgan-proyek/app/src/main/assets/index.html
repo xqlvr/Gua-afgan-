@@ -1,0 +1,82 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gua Afgan</title>
+<style>
+:root{--bg:#0e0f12;--glass:#ffffff12;--solid:#1b1d23;--line:#ffffff1c;--fg:#f6f3ee;--mut:#bcb9b4;--acc:#ff7a59;--on:#1d0b05;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}body{background:var(--bg);color:var(--fg);font:15px/1.4 -apple-system,BlinkMacSystemFont,Inter,Roboto,sans-serif;overflow:hidden}
+#amb{position:fixed;inset:0;background:radial-gradient(circle at 25% 20%,#4a2318 0,transparent 55%),radial-gradient(circle at 85% 35%,#103032 0,transparent 50%);pointer-events:none}
+main{position:relative;height:100%;overflow-y:auto;padding:22px 18px 200px;max-width:620px;margin:auto}
+h1{font-size:30px;letter-spacing:-.03em;margin:0 0 12px}h2{font-size:20px;letter-spacing:-.02em;margin:20px 0 8px}p{margin:6px 0}.m{color:var(--mut);font-size:13px}
+button,input,select{font:inherit;color:inherit;border:0}button{background:var(--glass);border-radius:999px;padding:10px 16px;min-height:42px;cursor:pointer}button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--acc)}
+.pri{background:var(--acc);color:var(--on);font-weight:700}
+input[type=search],input[type=text],select{width:100%;background:var(--glass);border-radius:14px;padding:12px 16px}select option{background:var(--solid)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips [aria-pressed=true]{background:var(--fg);color:var(--bg);font-weight:600}
+svg.i{width:22px;height:22px;fill:currentColor;display:block;margin:auto}
+.spin{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:36px;height:36px;flex:none}.brand b{font-size:20px;letter-spacing:-.02em}
+#greet{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:14px 0 4px}
+.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 18px;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}
+.cd{flex:none;width:140px;background:none;padding:0;border-radius:14px;text-align:left;scroll-snap-align:start;min-height:0}
+.cd img{width:140px;height:140px;border-radius:14px;object-fit:cover;display:block;background:linear-gradient(145deg,#ff7a59,#5b2436);box-shadow:0 6px 16px #0006}
+.cd b,.cd small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd b{margin-top:7px;font-weight:600}.cd small{color:var(--mut)}
+.sk{flex:none;width:140px;height:140px;border-radius:14px;background:linear-gradient(90deg,#ffffff0d,#ffffff1c,#ffffff0d);background-size:200% 100%;animation:sh 1.3s infinite}@keyframes sh{to{background-position:-200% 0}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tile{height:80px;border-radius:14px;text-align:left;padding:12px;font-weight:800;font-size:16px;color:#fff;overflow:hidden;position:relative}
+.tr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tr .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border-radius:10px;padding:0;text-align:left}
+.tr b,.tr small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr b{font-weight:600}.tr small{color:var(--mut)}.tr span{min-width:0}
+.now b{color:var(--acc)}
+.art{width:52px;height:52px;border-radius:10px;flex:none;object-fit:cover;background:linear-gradient(145deg,#ff7a59,#5b2436)}
+.more{background:none;padding:8px;min-width:42px;color:var(--mut)}
+.glass{background:#1c1e24f2;border:1px solid var(--line)}
+#dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;display:flex;flex-direction:column;gap:8px;z-index:2}
+#mini{border-radius:20px;padding:8px 8px 4px}#mrow{display:flex;align-items:center;gap:10px}#mini .go{flex:1;min-width:0;display:flex;gap:10px;align-items:center;background:none;padding:0;text-align:left;border-radius:12px}#mini span{min-width:0}#mini b,#mini small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mini small{color:var(--mut)}#mini .art{width:44px;height:44px}
+#mini button.c{width:44px;height:44px;padding:0;min-height:0}
+#mprog{height:2px;background:#ffffff22;border-radius:2px;margin:6px 6px 2px;overflow:hidden}#mprog i{display:block;height:100%;width:0;background:var(--acc)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-radius:26px;padding:6px}nav button{background:none;color:var(--mut);font-size:12px;font-weight:600;padding:6px 0}nav button[aria-current=true]{background:var(--glass);color:var(--acc)}
+nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:currentColor}
+.sheet{position:fixed;inset:0;z-index:3;overflow-y:auto;background:#101115;padding:18px 24px 40px;isolation:isolate}
+.sheet>div{max-width:520px;margin:auto}
+#pbg{position:fixed;inset:-40px;z-index:-1;background:center/cover;filter:blur(55px) brightness(.45) saturate(1.3);transform:scale(1.2)}
+#cover{display:block;width:min(100%,44vh);aspect-ratio:1;border-radius:22px;margin:18px auto;object-fit:cover;box-shadow:0 10px 28px #0008;transition:transform .3s;background:linear-gradient(145deg,#ff7a59,#5b2436)}.paused #cover{transform:scale(.86)}
+input[type=range]{width:100%;accent-color:var(--acc);background:none}
+.ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin:10px 0}.ctl button{width:58px;height:58px;padding:0}.ctl .pri{width:76px;height:76px}.ctl .pri svg.i{width:32px;height:32px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#lyr p{font-size:22px;font-weight:700;color:#ffffff4d;margin:12px 0;transition:color .25s}#lyr p.on{color:var(--fg)}#lyr.plain p{font-size:16px;color:var(--mut);white-space:pre-wrap;font-weight:400}
+#eq{display:flex;justify-content:space-between;gap:4px}#eq label{flex:1;text-align:center;font-size:11px;color:var(--mut)}#eq input{writing-mode:vertical-lr;direction:rtl;height:130px;width:28px}
+.card{background:var(--glass);border-radius:20px;padding:14px 16px;margin:10px 0}
+#snack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(158px + env(safe-area-inset-bottom,0px));background:#2a2d36;border:1px solid var(--line);padding:10px 16px;border-radius:14px;z-index:5;max-width:90%;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="amb"></div>
+<main id="main">
+<section id="t-home"><div class="brand"><svg viewBox="0 0 108 108" aria-hidden="true"><rect x="4" y="4" width="100" height="100" rx="26" fill="#17181D"/><path fill="#FF7A59" d="M24,45h8v18h-8zM37,32h8v44h-8zM50,22h8v64h-8zM63,36h8v36h-8zM76,47h8v14h-8z"/></svg><b>Gua Afgan</b></div>
+<div id="greet"></div><p class="m" id="hst"></p><div id="shelves"></div>
+<p class="m" style="margin-top:22px">Musik dari Audius dan Jamendo. Hak cipta milik para artis.</p></section>
+<section id="t-search" hidden><h1>Cari</h1>
+<input type="search" id="q" placeholder="Lagu, artis, atau genre" aria-label="Cari lagu online">
+<p class="m" id="st"></p>
+<div id="tiles" class="tiles"></div><div id="res" hidden></div></section>
+<section id="t-library" hidden><h1>Pustaka</h1>
+<div class="row"><input type="text" id="pn" placeholder="Nama playlist baru" aria-label="Nama playlist baru"><button class="pri" id="padd">Buat</button></div>
+<div id="lists"></div></section>
+<section id="t-atur" hidden><h1>Pengaturan</h1>
+<div class="card"><b>Sumber musik</b><p class="m">Audius: katalog gratis tanpa akun, streaming MP3 320 kbps (HD). Langsung bisa dipakai.</p><button id="tconn">Tes koneksi</button><p class="m" id="tres"></p></div>
+<div class="card"><b>Tambah katalog Jamendo (opsional)</b><p class="m">Daftar gratis di developer.jamendo.com, tempel Client ID di sini. Hasil Jamendo muncul di pencarian.</p><input type="text" id="cid" placeholder="Client ID Jamendo" aria-label="Client ID Jamendo"><p class="m" style="margin-top:10px">Kualitas Jamendo</p><select id="fmt" aria-label="Kualitas Jamendo"><option value="mp32">HD (MP3 VBR)</option><option value="flac">Lossless (FLAC), boros kuota</option><option value="mp31">Hemat (96 kbps)</option></select></div>
+<div class="card"><b>Equalizer</b><p class="m" id="eqn"></p><div id="eq"></div><div class="chips" id="presets"></div></div>
+<div class="card"><b>Timer tidur</b><div class="chips" id="sleep"></div></div></section>
+</main>
+<div id="snack" hidden></div>
+<div id="dock">
+<div id="mini" class="glass" hidden><div id="mrow"><button class="go" id="openp"><img class="art" id="mart" alt=""><span><b id="mt"></b><small id="ma"></small></span></button><button class="c" id="mplay" aria-label="Putar atau jeda"></button><button class="c" data-step="1" aria-label="Berikutnya"><svg class="i" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button></div><div id="mprog"><i></i></div></div>
+<nav class="glass" id="nav"></nav></div>
+<div class="sheet paused" id="player" hidden><div id="pbg"></div><div>
+<div class="row"><button id="closep">Tutup</button><button id="fav" aria-label="Favorit">♡</button></div>
+<img id="cover" alt="Sampul lagu">
+<h2 id="pt"></h2><p class="m" id="pa"></p><a id="plink" class="m" style="color:var(--acc)" hidden></a>
+<input type="range" id="seek" value="0" max="1000" aria-label="Posisi lagu"><div class="row m"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+<div class="ctl"><button data-step="-1" aria-label="Sebelumnya"><svg class="i" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button><button class="pri" id="pplay" aria-label="Putar atau jeda"></button><button data-step="1" aria-label="Berikutnya"><svg class="i" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button></div>
+<div class="chips" style="justify-content:center"><button id="shuf" aria-pressed="false">Acak</button><button id="rep" aria-pressed="false">Ulangi</button><button id="spd">1×</button></div>
+<h2>Lirik</h2><div id="lyr"></div></div></div>
+<div class="sheet" id="menu" hidden><div><div class="row"><h2 id="mh"></h2><button id="mclose">Tutup</button></div><div id="mbody"></div></div></div>
+<script src="app.js"></script></body></html>
