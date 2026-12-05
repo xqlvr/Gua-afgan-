@@ -1,0 +1,42 @@
+"use strict";
+/* ===== Video lirik: latar sinematik bergerak + lirik muncul kata demi kata + watermark ===== */
+const VST=[["rain","Hujan malam"],["snow","Salju"],["dusk","Senja"],["neon","Neon"],["clean","Sampul"]];
+let vst=load("vst","rain"),vRaf=0,vParts=[],vW=0,vH=0,vT=0,vIdle=0,vWake=null,vCur=null,curPos=0;
+const vOn=()=>$("player").dataset.v==="video";
+const wmText=()=>load("wm","")||WATERMARK_TEXT;
+function vWm(){const on=load("wmon",true);$("vwm").hidden=!on;$("vwmt").textContent=wmText()}
+function vApplyStyle(){if(!VST.some(x=>x[0]===vst))vst="rain";$("vl").dataset.s=vst;$("vstyle").textContent=VST.find(x=>x[0]===vst)[1];vInitParts()}
+const R=Math.random;
+function vNew(init){const W=vW||390,H=vH||844;
+if(vst==="rain")return{x:R()*(W+160)-40,y:init?R()*H:-40,l:14+R()*26,v:700+R()*600,a:.1+R()*.32};
+if(vst==="snow")return{x:R()*W,y:init?R()*H:-10,r:1+R()*2.8,v:28+R()*70,ph:R()*6.28,a:.35+R()*.55};
+return{x:R()*W,y:init?R()*H:H+40,r:8+R()*34,v:6+R()*20,ph:R()*6.28,a:.05+R()*.13,h:vst==="neon"?R()<.5?200:300:vst==="dusk"?20+R()*30:40}}
+function vInitParts(){const cv=$("vcv");if(!cv.clientWidth)return;const dpr=Math.min(window.devicePixelRatio||1,1.5);vW=cv.clientWidth;vH=cv.clientHeight;cv.width=vW*dpr;cv.height=vH*dpr;cv.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+vParts=Array.from({length:vst==="rain"?120:vst==="snow"?95:26},()=>vNew(true))}
+function vFrame(ts){vRaf=requestAnimationFrame(vFrame);const dt=Math.min(.05,(ts-vT)/1e3||.016);vT=ts;const c=$("vcv").getContext("2d");c.clearRect(0,0,vW,vH);
+for(let i=0;i<vParts.length;i++){const p=vParts[i];
+ if(vst==="rain"){p.y+=p.v*dt;p.x-=p.v*dt*.16;if(p.y>vH+40||p.x<-60)vParts[i]=vNew(false);c.strokeStyle=`rgba(190,215,255,${p.a})`;c.lineWidth=1;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.l*.16,p.y-p.l);c.stroke()}
+ else if(vst==="snow"){p.y+=p.v*dt;p.ph+=dt*1.2;p.x+=Math.sin(p.ph)*12*dt;if(p.y>vH+10)vParts[i]=vNew(false);c.fillStyle=`rgba(255,255,255,${p.a})`;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}
+ else{p.y-=p.v*dt;p.ph+=dt*.6;p.x+=Math.sin(p.ph)*9*dt;if(p.y<-60)vParts[i]=vNew(false);const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);const al=p.a*(.7+.3*Math.sin(p.ph*2));g.addColorStop(0,`hsla(${p.h},95%,70%,${al})`);g.addColorStop(1,`hsla(${p.h},95%,70%,0)`);c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}}}
+function vSong(t){if(!t)return;$("vl").style.setProperty("--vc",`url("${big(t).replace(/"/g,"%22")}")`);$("vsong").textContent=cleanTitle(t.title)+" - "+mainArtist(t.artist)}
+/* satu baris lirik: kata muncul bergantian, baris lama memudar */
+function vLine(k,force){const box=$("vline");const txt=k>=0&&lrc[k]?lrc[k][1]:"";if(!force&&vCur===k)return;vCur=k;
+box.querySelectorAll(".vl:not(.out)").forEach(e=>{e.classList.add("out");setTimeout(()=>e.remove(),420)});
+if(!txt)return;const d=document.createElement("div");d.className="vl";
+d.innerHTML=txt==="♪"?'<span style="font-size:1.3em">♪</span>':txt.split(/\s+/).map((w,i)=>`<span style="animation-delay:${Math.min(i*70,700)}ms">${esc(w)}</span>`).join("");box.appendChild(d)}
+function vRenderNow(){if(!vOn())return;const t=queue[at];vSong(t);vCur=-9;
+if(!lrc.length){const box=$("vline");box.querySelectorAll(".vl").forEach(e=>e.remove());const d=document.createElement("div");d.className="vl";d.innerHTML=lyrFor===(t&&t.id)&&$("lyrs").textContent.includes("belum tersedia")?'<span style="font-size:.62em;opacity:.8;font-weight:600">Lirik belum tersedia untuk lagu ini</span>':"";box.appendChild(d);return}
+let k=-1;const cp=curPos+lyOff();while(k+1<lrc.length&&lrc[k+1][0]<=cp)k++;vLine(k,true)}
+function vOnLyrics(){if(vOn())vRenderNow()}
+function vProg(f){const p=$("vprog");if(p)p.style.width=f*100+"%"}
+function vShowUi(){$("vl").classList.remove("clean");clearTimeout(vIdle);vIdle=setTimeout(()=>{if(vOn())$("vl").classList.add("clean")},4500)}
+function vStart(){vApplyStyle();vApplyFont();vWm();vRenderNow();vShowUi();cancelAnimationFrame(vRaf);vT=performance.now();vRaf=requestAnimationFrame(vFrame);
+try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>vWake=l).catch(()=>{})}catch(e){}}
+function vStop(){cancelAnimationFrame(vRaf);vRaf=0;clearTimeout(vIdle);try{vWake&&vWake.release();vWake=null}catch(e){}}
+const VF=[["bold","Tebal"],["serif","Serif"],["thin","Tipis"]];let vfont=load("vfont","bold");
+function vFontCycle(){const i=VF.findIndex(x=>x[0]===vfont);vfont=VF[(i+1)%3][0];save("vfont",vfont);vApplyFont();vShowUi()}
+function vApplyFont(){if(!VF.some(x=>x[0]===vfont))vfont="bold";$("vl").dataset.f=vfont;$("vfont").textContent=VF.find(x=>x[0]===vfont)[1]}
+function vCycle(){const i=VST.findIndex(x=>x[0]===vst);vst=VST[(i+1)%VST.length][0];save("vst",vst);vApplyStyle();vShowUi()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(vRaf);else if(vOn()&&$("player").classList.contains("on")){vT=performance.now();vRaf=requestAnimationFrame(vFrame)}});
+window.addEventListener("resize",()=>{if(vOn())vInitParts()});
+$("vl").addEventListener("click",e=>{if(e.target.closest("button"))return vShowUi();if($("vl").classList.contains("clean"))vShowUi();else{clearTimeout(vIdle);$("vl").classList.add("clean")}});
